@@ -1,21 +1,159 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-lightHover: #fcf4ff;
+  --color-darkHover: #2a004a;
+  --color-darkTheme: #11001F;
+  --font-Poppins: "Poppins", "sans-serif";
+  --font-Ovo: "Ovo", "serif";
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+ /* Define keyframes for marquee (horizontal scroll) */
+@keyframes marquee {
+  0% {
+    transform: translateX(50%);
+  }
+  100% {
+    transform: translateX(-100%);
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* Define keyframes for up (vertical scroll) */
+@keyframes up {
+  0% {
+    transform: translateY(100vh);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
+
+/* Apply animation classes */
+.animate-marquee {
+  animation: marquee 16s linear infinite;
+}
+
+.animate-up {
+  animation: up 10s linear infinite;
+}
+
+
+
+  .cursor {
+    background-color: #fff;
+    height: 32px;
+    width: 32px;
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  body {
+    cursor: none;
+  }
+
+  .c-0::before, .c-5::before {
+    background: #ff2e5c;
+    color: #ff2e5c;
+    width: 0.75vw;
+    height: 0.75vw;
+    content: "";
+    position: absolute;
+    top: 0;
+    left:-50px;
+    display: block;
+    border-radius: 50%;
+  }
+
+  .c-1::before, .c-7::before {
+    background: #4caf50;
+    color: #4caf50;
+    width: 0.75vw;
+    height: 0.75vw;
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -30%;
+    display: block;
+    border-radius: 50%;
+  }
+
+
+  .c-2::before,.c-9::before {
+    background: #572ce8;
+    color: #572ce8;
+    width: 0.85vw;
+    height: 0.85vw;
+    content: "";
+    position: absolute;
+    top: 100px;
+    left: -100%;
+    display: block;
+    border-radius: 50%;
+  }
+
+  .c-3::before {
+    background: #7affcf;
+    color: #7affcf;
+    width: 0.95vw;
+    height: 0.95vw;
+    content: "";
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    display: block;
+    border-radius: 50%;
+  }
+  
+
+/* CSS for the upward movement animation */
+@keyframes moveUp {
+  0% {
+    transform: translateY(100vh);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-10vh);
+    opacity: 0.9;
+  }
+}
+
+.aerosol-hover-balls .ball-3 {
+  width: 20vw;
+  height: 20vw;
+  background: #e1b367;
+  margin: calc(20vw / -2) 0 0 calc(20vw / -2);
+  z-index: -30;
+  opacity: 0.2;
+}
+
+.aerosol-hover-balls .ball-2 {
+    width: 32vw;
+    height: 32vw;
+    background: #e489bf;
+    margin: calc(32vw / -2) 0 0 calc(32vw / -2);
+    z-index: -40;
+    opacity: 0.2;
+}
+
+
+.aerosol-hover-balls .balls {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  
+}
+
+.aerosol-hover-balls .ball-1 {
+  width: 44vw;
+  height: 44vw;
+  background: #4945dc;
+  margin: calc(44vw / -2) 0 0 calc(44vw / -2);
+  z-index: -50;
+  opacity: 0.2;
+}
+
